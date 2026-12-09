@@ -1,0 +1,28 @@
+### 1. Add a new menu item (POST -> HTTP 201 Created)
+POST http://localhost:8080/api/menu
+Content-Type: application/json
+
+{
+  "name": "masala dosa",
+  "category": "Snack",
+  "price": 75.0
+}
+
+### 2. Update price of chai (PUT -> HTTP 200 OK)
+PUT http://localhost:8080/api/menu/chai?price=20
+
+### 3. Delete samosa (DELETE -> HTTP 204 No Content)
+DELETE http://localhost:8080/api/menu/samosa
+
+### 4. Test validation error (POST invalid price -> HTTP 400 Bad Request)
+POST http://localhost:8080/api/menu
+Content-Type: application/json
+
+{
+  "name": "burger",
+  "category": "Snack",
+  "price": -10
+}
+
+### 5. Verify updated full menu (GET -> HTTP 200 OK)
+GET http://localhost:8080/api/menu
